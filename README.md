@@ -1,4 +1,4 @@
-# LXRXXL BAZZLINE v0.2.8
+# LXRXXL BAZZLINE v0.2.11
 
 ![LXRXXL BAZZLINE, the front panel](docs/img/panel.png)
 ![LXRXXL BAZZLINE, the MODULES page](docs/img/modules.png)
@@ -280,6 +280,107 @@ The installer:
 
 Load **LXRXXL BAZZLINE** (L'Cronx) as a plugin instrument. `uninstall.sh` removes it. INSTALL.md in the zip has
 the manual steps.
+
+## MIDI control
+
+Every parameter can be moved by MIDI from a controller, a sequencer or the AXiS phone app, with no MIDI Learn. Any MIDI channel the track receives works.
+
+- **CC 20-27** move the first panel's Q-Links:
+
+| CC | Parameter |
+|---|---|
+| CC 21 | DRY/WET |
+| CC 22 | DELAY TIME |
+| CC 23 | SELECT/GATE |
+| CC 24 | BACK/NOTE |
+| CC 25 | RELEASE |
+| CC 26 | GATE/DUCK |
+
+- **NRPN** reaches every parameter: NRPN number = the parameter's number below (CC 99 = number ÷ 128, CC 98 = number mod 128, then the value on CC 6, fine on CC 38). The numbers never change between versions.
+
+<details><summary>NRPN numbers</summary>
+
+| NRPN | Parameter | Key |
+|---|---|---|
+| 0 | DRIVE | `drive` |
+| 1 | DETUNE | `detune` |
+| 2 | VCA ENV | `vca_env` |
+| 3 | VCF ENV | `vcf_env` |
+| 4 | RESONANCE | `resonance` |
+| 5 | CUTOFF | `cutoff` |
+| 6 | FM LVL | `fm_lvl` |
+| 7 | SUB LVL | `sub_lvl` |
+| 8 | NOISE LVL | `noise_lvl` |
+| 9 | LFO RATE | `lfo_rate` |
+| 10 | LFO LVL | `lfo_lvl` |
+| 11 | ENV/CV LVL | `env_cv` |
+| 12 | WAVE | `wave` |
+| 13 | FILTER | `fmode` |
+| 14 | OSC MODE | `osc_mode` |
+| 15 | FM RATIO | `fm_ratio` |
+| 16 | WAVE POS | `wave_pos` |
+| 17 | DRIVE POS | `drive_pos` |
+| 18 | CURVE | `curve` |
+| 19 | TONE | `tone` |
+| 20 | ACCENT | `acc_amt` |
+| 21 | SWEEP | `acc_sweep` |
+| 22 | SLIDE TIME | `slide_time` |
+| 23 | VCF ATK | `vcf_atk` |
+| 24 | VCF DEC | `vcf_dec` |
+| 25 | VCA ATK | `vca_atk` |
+| 26 | PITCH DEC | `pitch_dec` |
+| 27 | LEVEL | `level` |
+| 28 | PAN | `pan` |
+| 29 | FILTER MODEL | `fmodel` |
+| 30 | KEY TRACK | `keytrack` |
+| 31 | SWARM MODE | `sw_mode` |
+| 32 | SWARM RATE | `sw_rate` |
+| 33 | SWARM MIX | `sw_mix` |
+| 34 | MOD WAVE | `mod_wave` |
+| 35 | MOD DEST | `mod_dest` |
+| 36 | MOD SYNC | `mod_sync` |
+| 37 | SELECT/GATE | `sel` |
+| 38 | BACK/NOTE | `note` |
+| 39 | DELAY TIME | `dly_time` |
+| 40 | DELAY IN LVL | `dly_in` |
+| 41 | FEEDBACK | `dly_fb` |
+| 42 | DRY/WET | `dly_wet` |
+| 43 | DELAY MODE | `dly_mode` |
+| 44 | GATE/DUCK | `gd_mode` |
+| 45 | DEPTH | `gd_depth` |
+| 46 | HOLD | `gd_hold` |
+| 47 | ATTACK | `gd_atk` |
+| 48 | RELEASE | `gd_rel` |
+| 49 | DUCK MIDI CH | `gd_ch` |
+| 50 | TRACK | `track` |
+| 115 | LEVEL 1 | `mix_lvl1` |
+| 116 | LEVEL 2 | `mix_lvl2` |
+| 117 | LEVEL 3 | `mix_lvl3` |
+| 118 | LEVEL 4 | `mix_lvl4` |
+| 119 | LEVEL 5 | `mix_lvl5` |
+| 120 | LEVEL 6 | `mix_lvl6` |
+| 121 | LEVEL 7 | `mix_lvl7` |
+| 122 | LEVEL 8 | `mix_lvl8` |
+| 123 | PAN 1 | `mix_pan1` |
+| 124 | PAN 2 | `mix_pan2` |
+| 125 | PAN 3 | `mix_pan3` |
+| 126 | PAN 4 | `mix_pan4` |
+| 127 | PAN 5 | `mix_pan5` |
+| 128 | PAN 6 | `mix_pan6` |
+| 129 | PAN 7 | `mix_pan7` |
+| 130 | PAN 8 | `mix_pan8` |
+| 131 | DLY SEND 1 | `mix_snd1` |
+| 132 | DLY SEND 2 | `mix_snd2` |
+| 133 | DLY SEND 3 | `mix_snd3` |
+| 134 | DLY SEND 4 | `mix_snd4` |
+| 135 | DLY SEND 5 | `mix_snd5` |
+| 136 | DLY SEND 6 | `mix_snd6` |
+| 137 | DLY SEND 7 | `mix_snd7` |
+| 138 | DLY SEND 8 | `mix_snd8` |
+| 139 | MASTER | `mix_master` |
+| 141 | PRESET SLOT | `pr_slot` |
+
+</details>
 
 ## Building
 
